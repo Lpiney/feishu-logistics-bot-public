@@ -18,19 +18,19 @@
 
 ## 本地启动
 
-1. Copy `.env.example` to a local ignored credentials file such as `workspace-v4/secrets/.env`, then fill in your own credentials.
-2. Set the referenced environment variables in the included placeholder configuration `workspace-v4/data/runtime_config_v4.json`. Keep the `.example.json` file as the pristine template.
-3. Replace `workspace-v4/data/products-info.example.csv` with your own SKU data, then generate its local catalogue:
+1. Copy `.env.example` to a local ignored credentials file such as `workspace/secrets/.env`, then fill in your own credentials.
+2. Set the referenced environment variables in the included placeholder configuration `workspace/data/runtime_config.json`. Keep the `.example.json` file as the pristine template.
+3. Replace `workspace/data/products-info.example.csv` with your own SKU data, then generate its local catalogue:
 
    ```sh
-   cp workspace-v4/data/products-info.example.csv workspace-v4/data/products-info.csv
-   python3 workspace-v4/scripts/build_product_catalog_v08.py
+   cp workspace/data/products-info.example.csv workspace/data/products-info.csv
+   python3 workspace/scripts/build_product_catalog.py
    ```
 
 4. Run the offline regression suite:
 
    ```sh
-   python3 tests/test_v4_runtime.py
+   python3 tests/test_runtime.py
    ```
 
 ## 安全说明

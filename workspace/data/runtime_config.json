@@ -1,0 +1,104 @@
+{
+  "version": "v1.0.0",
+  "mode": "feishu_topic_groups",
+  "bitable": {
+    "sku_catalog_table": {"table_id": "从 RUNTIME_SKU_CATALOG_TABLE_ID 读取", "table_name": "产品目录"},
+    "app_token": "从 RUNTIME_BITABLE_APP_TOKEN 读取",
+    "main_table": {
+      "table_id": "从 RUNTIME_MAIN_TABLE_ID 读取",
+      "table_name": "主表",
+      "required_fields": ["SKU", "发起具体时间", "截止具体时间", "汇率显示", "状态投影版本"]
+    },
+    "supplier_table": {
+      "table_id": "从 RUNTIME_SUPPLIER_TABLE_ID 读取",
+      "table_name": "供应商表",
+      "required_fields": ["标准价口径", "抛重系数", "每方折算KG", "渠道名称", "报价来源", "外部提交记录ID", "费用币种JSON", "汇率快照JSON", "状态投影版本"]
+    },
+    "final_summary_table": {
+      "app_token": "从 RUNTIME_BITABLE_APP_TOKEN 读取",
+      "table_id": "从 RUNTIME_FINAL_SUMMARY_TABLE_ID 读取",
+      "table_name": "简表",
+      "required_fields": [
+        "询价ID",
+        "SKU",
+        "发起时间",
+        "发起具体时间",
+        "数量",
+        "运输方式",
+        "目的地",
+        "员工确认供应商",
+        "最终价格",
+        "最终时效",
+        "区域",
+        "税费归属",
+        "最终物流公司"
+      ]
+    },
+    "group_config_table": {
+      "app_token": "从 RUNTIME_BITABLE_APP_TOKEN 读取",
+      "table_id": "从 RUNTIME_GROUP_CONFIG_TABLE_ID 读取",
+      "table_name": "群配置",
+      "required_fields": [
+        {
+          "field_name": "IM",
+          "type": 3,
+          "property": {
+            "options": [
+              {"name": "飞书"},
+              {"name": "企业微信"}
+            ]
+          }
+        }
+      ]
+    },
+    "operator_auth_table": {
+      "app_token": "从 RUNTIME_BITABLE_APP_TOKEN 读取",
+      "table_id": "从 RUNTIME_OPERATOR_AUTH_TABLE_ID 读取",
+      "table_name": "管理员配置"
+    }
+  },
+  "defaults": {
+    "currency": "CNY",
+    "exchange_rates_to_cny": {
+      "USD": 7,
+      "EUR": 8,
+      "JPY": 0.05,
+      "HKD": 0.9
+    },
+    "quote_window_hours": 24,
+    "country_code_standard": "ISO-3166-1-alpha-3"
+  },
+  "exchange_rates": {
+    "provider": "tavily",
+    "refresh_schedule": "monthly",
+    "currencies": ["CNY", "USD", "EUR", "JPY", "HKD"]
+  },
+  "persistence": {
+    "business_facts": {
+      "authority": "feishu_bitable",
+      "tables": ["main_table", "supplier_table", "final_summary_table"]
+    },
+    "runtime_ledger": {
+      "authority": "sqlite",
+      "path_env": "LOGISTICS_SHADOW_SQLITE_PATH"
+    }
+  },
+  "maintenance": {
+    "openclaw_restart_command": ""
+  },
+  "features": {
+    "question_tracking": true,
+    "v07_context_graph": true,
+    "v07_maintenance_isolation": true,
+    "v071_action_proposals": true,
+    "v071_transport_change_inquiries": true,
+    "v08_sku_matching": true,
+    "v09_sku_required": true,
+    "wecom_inquiry_form": true
+  },
+  "wecom_form": {
+    "template_form_name": "收集表",
+    "shared_limit": "anyone_editable",
+    "submit_limit_once": false
+  }
+}
