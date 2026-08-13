@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Credentials and production-only configuration.
+workspace-v4/secrets/
+*.env
+wecom-form.env
+
+# Runtime data and audit records.
+workspace-v4/data/runtime_shadow.sqlite3*
+workspace-v4/data/token_usage.json*
+workspace-v4/data/active_inquiries.json*
+workspace-v4/data/logs/
