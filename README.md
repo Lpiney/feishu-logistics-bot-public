@@ -1,20 +1,22 @@
-# Feishu Logistics Inquiry Bot V4
+# 开源物流询价系统
 
-An MIT-licensed, privacy-safe reference implementation of a Feishu topic-based logistics inquiry workflow. It creates inquiries, gathers supplier quotes, computes comparable totals, recommends candidates, and preserves an auditable SQLite workflow ledger.
+版本：`v1.0.0`
 
-## What is included
+一个采用 MIT 许可证、可用于飞书话题的物流询价系统参考实现。它创建询价、归集供应商报价、计算可比较总价、给出候选建议，并保留可审计的 SQLite 工作流账本。
 
-- Python Runtime for Feishu topic routing, inquiry creation, quote normalization, and workflow projection.
-- Pure-Fake regression tests that do not contact Feishu, Bitable, or LLM providers.
-- Configuration and SKU catalogue templates with no production identifiers or business records.
+## 包含内容
 
-## What is deliberately not included
+- 用于飞书话题路由、建单、报价归一化和工作流投影的 Python Runtime。
+- 不访问飞书、多维表格或 LLM 服务的纯 Fake 回归测试。
+- 不含生产标识或业务记录的配置与 SKU 目录模板。
+
+## 不包含的内容
 
 - API keys, app secrets, group/topic/message IDs, Bitable IDs, production SQLite files, model prompts and token audits.
 - Customer, supplier, product, quotation, incident, or production-operation records.
 - Cloud-host-specific OpenClaw configuration and deployment commands.
 
-## Local setup
+## 本地启动
 
 1. Copy `.env.example` to a local ignored credentials file such as `workspace-v4/secrets/.env`, then fill in your own credentials.
 2. Set the referenced environment variables in the included placeholder configuration `workspace-v4/data/runtime_config_v4.json`. Keep the `.example.json` file as the pristine template.
@@ -31,10 +33,10 @@ An MIT-licensed, privacy-safe reference implementation of a Feishu topic-based l
    python3 tests/test_v4_runtime.py
    ```
 
-## Security
+## 安全说明
 
 Never commit credentials, Feishu/Bitable identifiers, runtime databases, token ledgers, production logs, or message exports. Treat all provider keys and business messages as confidential. This repository is a code reference, not a production deployment package.
 
-## License
+## 许可证
 
 [MIT](LICENSE)
