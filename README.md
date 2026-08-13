@@ -6,7 +6,7 @@
 
 ## 部署教程
 
-面向 Windows 与 macOS 的云端部署、OpenClaw、百炼/DeepSeek、飞书机器人、多维表格和 Agent 协作完整教程见[中文部署指南](docs/中文部署指南.md)。请先在独立测试群和测试表格中跑通，再接入真实业务。
+面向 Windows 与 macOS 的 AI Agent 云端运维教程见[中文部署指南](docs/中文部署指南.md)：从 SSH Key、本机 Codex/Claude Code/OpenCode 控制云端 OpenClaw，到查日志、修 Bug、飞书配置、测试验收和回滚。请先在独立测试群和测试表格中跑通，再接入真实业务。
 
 ## 包含内容
 
